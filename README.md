@@ -1,5 +1,10 @@
 # Florianna Nikolopoulou, website
 
+Two versions, side by side:
+
+- Main: https://drhexium.github.io/florianna-design/ (this folder)
+- Sketch, where each photo starts as a line drawing: https://drhexium.github.io/florianna-design/sketch/ (the `sketch/` folder)
+
 Plain HTML, CSS and JavaScript. There is nothing to build: open `index.html`, or upload the folder to any web host.
 
 - `content.js`: all text in English and Greek, plus the project list. Edit this to change words, add projects or swap photos.
