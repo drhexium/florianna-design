@@ -1,39 +1,54 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 2000" fill="none" stroke="#1d2126" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-<path class="a" d="M483.7 1855.4l1477.8-195"/>
-<path class="a" d="M587.4 1586.8l1389.2-131.6"/>
-<path class="a" d="M46.2 1484.2l1214.4-89.8"/>
-<path class="a" d="M1421.8 1382.6l563.2-41.6"/>
-<path class="b" d="M-7.4 1389.1l703-42.6"/>
-<path class="b" d="M1 1320l446.4-23"/>
-<path class="a" d="M937 484l-947.6-472.8"/>
-<path class="a" d="M897.4 539.1l-892.2-435"/>
-<path class="a" d="M866.4 582.5l-868.6-415.8"/>
-<path class="a" d="M841.4 617.4l-849.4-400.6"/>
-<path class="a" d="M820.9 646.2l-817.8-380.8"/>
-<path class="a" d="M803.7 670.1l-806-371.2"/>
-<path class="a" d="M789.1 690.7l-795.8-363.4"/>
-<path class="a" d="M1315.4 1387.4l0-910.4"/>
-<path class="a" d="M1411 484.2l0 896.4"/>
-<path class="a" d="M938.4 451.8l1055.6 79.6"/>
-<path class="a" d="M1067.4 289.2l926.6 94.8"/>
-<path class="a" d="M907.6 1400l0-896.6"/>
-<path class="a" d="M1020.4 1392.2l0-881.4"/>
-<path class="a" d="M1106.2 1050.4l0-357.4"/>
-<path class="a" d="M1416.2 1045.4l0-340.8"/>
-<path class="a" d="M1984.6 1097.2l0-536"/>
-<path class="b" d="M1822.8 1106.4l0-515.2"/>
-<path class="b" d="M1695 1107.6l0-480.6"/>
-<path class="a" d="M1591.4 1108.6l0-452.8"/>
-<path class="a" d="M1968.3 558.7l-384.6 107.2"/>
-<path class="a" d="M1018.2 1099.6l913.6-22.8"/>
-<path class="a" d="M694.8 1388.6l0-273.2"/>
-<path class="a" d="M686.8 1123.6l212.4-5.8"/>
-<path class="a" d="M891.2 1110l0 265.8"/>
-<path class="a" d="M899.2 1367.3l-212.4 13.8"/>
-<path class="a" d="M668.6 1060.3l-677.4 12"/>
-<path class="a" d="M117.4 1123l363.2-9.1"/>
-<path class="a" d="M472.6 1106.1l0 244.3"/>
-<path class="a" d="M144.2 1125l0 244.6"/>
-<path class="a" d="M1638.4 1279.5l369.6-21.6"/>
-<path class="a" d="M1638.4 1353l369.6-26.4"/>
+<path class="a" d="M1194.3 199.6l-0.8 1202.8"/>
+<path class="a" d="M1276.1 171l-1 1263.9"/>
+<path class="a" d="M1391.1 204.8l0 1212"/>
+<path class="a" d="M494.8 -1.4l680.9 232.4"/>
+<path class="a" d="M676 -0.4l556.5 180.3"/>
+<path class="b" d="M1218.8 182.7l198.7-171"/>
+<path class="a" d="M1375.1 213.9l305.2-219.4"/>
+<path class="a" d="M-6 301.4l680.3 276.6"/>
+<path class="b" d="M-9.9 218.2l710.1 312"/>
+<path class="b" d="M-11.3 120l754.9 350.4"/>
+<path class="b" d="M2.3 -3.2l801 398.4"/>
+<path class="b" d="M250.3 -20.3l636 309.6"/>
+<path class="b" d="M352.7 6l573.8 166"/>
+<path class="b" d="M666.8 567l3.4 442.4"/>
+<path class="b" d="M988.5 383l185.6-159.8"/>
+<path class="a" d="M994.6 369.8l-1.7 918.4"/>
+<path class="a" d="M1374.1 206.4l639.2 241"/>
+<path class="a" d="M1568.9 69.5l431.8 209.4"/>
+<path class="b" d="M1771.8 568.3l239.7-66.8"/>
+<path class="a" d="M695.5 674.5l246.1-202"/>
+<path class="a" d="M935.4 469.6l2.5 475.1"/>
+<path class="a" d="M701.6 661.4l2.2 295"/>
+<path class="a" d="M695.7 948.8l250.2-12.5"/>
+<path class="b" d="M764.1 611.8l0 340.2"/>
+<path class="b" d="M833 557.6l-2.7 391.2"/>
+<path class="b" d="M693.7 750.7l246.5-154.1"/>
+<path class="b" d="M692.4 837.3l253.4-107.2"/>
+<path class="b" d="M692.8 906.1l251.6-48.8"/>
+<path class="a" d="M1385.6 458.4l324 82.7"/>
+<path class="a" d="M1701.9 531.1l-0.2 447.6"/>
+<path class="a" d="M1381 969.8l328.7 0.9"/>
+<path class="b" d="M1450.2 472.6l-4.1 501.2"/>
+<path class="b" d="M1629 516.8l-4.6 458.6"/>
+<path class="b" d="M1384.1 601.8l323.5 63.1"/>
+<path class="b" d="M1382.1 722.6l325.3 41.4"/>
+<path class="b" d="M1381.1 844l326.7 20.6"/>
+<path class="a" d="M1789 564.1l219.6-57.4"/>
+<path class="a" d="M1796.8 554.1l-1.3 523.9"/>
+<path class="a" d="M-8 1007.3l598.8-4.2"/>
+<path class="a" d="M575 1001.6l177.4 36.4"/>
+<path class="a" d="M736.5 1034.6l213.9-0.7"/>
+<path class="a" d="M744.5 1026.5l0.2 293.9"/>
+<path class="b" d="M942.6 1025.9l-5.4 286.7"/>
+<path class="b" d="M751 1327.9l194.3-24.3"/>
+<path class="b" d="M564.8 1128.1l199.7 204.5"/>
+<path class="b" d="M1186.1 1391.4l96.4 39.1"/>
+<path class="b" d="M1267.2 1428.2l131.8-20.7"/>
+<path class="b" d="M1182.3 1427.9l99.6 49.1"/>
+<path class="b" d="M1266.9 1475.3l141.7-31.8"/>
+<path class="b" d="M547.9 1331.8l653.5 63.9"/>
+<path class="a" d="M537.7 1454.8l1472 181.8"/>
+<path class="a" d="M492.8 1675.1l1510.6 273.2"/>
 </svg>

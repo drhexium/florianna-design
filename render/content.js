@@ -51,7 +51,7 @@ const TEXT = {
     h1: 'Every room<br>starts as a line', name: 'Florianna Nikolopoulou', lead: 'Interior design and renovation, Greece',
     open: 'Open the door', see: 'See projects', r1: 'Naousa, Paros', r3: 'Mykonos',
     all: 'All', home: 'Homes', hotel: 'Hotels', food: 'Restaurants and bars', work: 'Shops and offices',
-    prev: 'Previous photo', next: 'Next photo', close: 'Close', photo: 'photo', nextP: 'Next project', showLine: 'Drawing', showPhoto: 'Photo',
+    prev: 'Previous photo', next: 'Next photo', close: 'Close', photo: 'photo', nextP: 'Next project',
     h1t: 'We listen', h2t: 'We create', h3t: 'You enjoy', slider: 'From first line to finished room',
     lightT: 'Drawn with light', cordOn: 'Turn the lights on', cordOff: 'Turn the lights off',
     quote: '“Because we all have the right to live!”', quoteBy: 'Accessible rooms, Galinos Hotel, Paros', mirBtn: 'See the hotel',
@@ -71,7 +71,7 @@ const TEXT = {
     h1: 'Κάθε χώρος<br>ξεκινά από μια γραμμή', name: 'Φλωριάννα Νικολοπούλου', lead: 'Σχεδιασμός και ανακαίνιση χώρων, Ελλάδα',
     open: 'Ανοίξτε την πόρτα', see: 'Δείτε τα έργα', r1: 'Νάουσα, Πάρος', r3: 'Μύκονος',
     all: 'Όλα', home: 'Σπίτια', hotel: 'Ξενοδοχεία', food: 'Εστιατόρια και μπαρ', work: 'Καταστήματα και γραφεία',
-    prev: 'Προηγούμενη φωτογραφία', next: 'Επόμενη φωτογραφία', close: 'Κλείσιμο', photo: 'φωτογραφία', nextP: 'Επόμενο έργο', showLine: 'Σχέδιο', showPhoto: 'Φωτογραφία',
+    prev: 'Προηγούμενη φωτογραφία', next: 'Επόμενη φωτογραφία', close: 'Κλείσιμο', photo: 'φωτογραφία', nextP: 'Επόμενο έργο',
     h1t: 'Ακούμε', h2t: 'Δημιουργούμε', h3t: 'Απολαμβάνετε', slider: 'Από την πρώτη γραμμή στον έτοιμο χώρο',
     lightT: 'Σχεδιασμένο με φως', cordOn: 'Ανάψτε τα φώτα', cordOff: 'Σβήστε τα φώτα',
     quote: '«Γιατί όλοι έχουμε δικαίωμα στη ζωή!»', quoteBy: 'Προσβάσιμα δωμάτια, Galinos Hotel, Πάρος', mirBtn: 'Δείτε το ξενοδοχείο',
@@ -87,4 +87,4 @@ const TEXT = {
 };
 
 /* width / height of each photo, so the page never jumps while loading */
-const RATIO = {'attic-bar': 1, 'attic-table': 0.8, 'cycladic-kitchen': 0.9719, 'evening-restaurant': 0.75, 'galinos-headboard': 0.9922, 'galinos-mirror': 1, 'galinos-niche': 1, 'lantern-room-day': 1, 'lantern-room': 1, 'libelloula': 0.8271, 'loft': 1, 'mykonos-hall': 0.775, 'mykonos-terrace': 1.5, 'mystic-bar': 1, 'naousa-arch': 1, 'naousa-bedroom': 0.6862, 'naousa-entrance': 1.5, 'naousa-living': 1.5, 'naousa-sofa': 1, 'naousa-window': 1, 'office-kitchen': 0.9922, 'paros-terrace': 1, 'rema-floga-fire': 0.7896, 'rema-floga-table': 0.6175, 'woven-lamps': 1.093};
+const RATIO = {'attic-bar': 1, 'attic-table': 0.80029, 'cycladic-kitchen': 1, 'evening-restaurant': 0.75, 'galinos-headboard': 1, 'galinos-mirror': 1, 'galinos-niche': 1, 'lantern-room-day': 1, 'lantern-room': 1, 'libelloula': 0.83333, 'loft': 1, 'mykonos-hall': 0.77778, 'mykonos-terrace': 1.5, 'mystic-bar': 1, 'naousa-arch': 1, 'naousa-bedroom': 0.66667, 'naousa-entrance': 1.5, 'naousa-living': 1.5, 'naousa-sofa': 1, 'naousa-window': 1, 'office-kitchen': 1, 'paros-terrace': 1, 'rema-floga-fire': 0.80029, 'rema-floga-table': 0.62547, 'woven-lamps': 1.09167};

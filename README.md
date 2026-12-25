@@ -4,7 +4,7 @@ Three versions, side by side:
 
 - Main: https://drhexium.github.io/florianna-design/ (this folder)
 - Sketch, where each photo starts as a line drawing: https://drhexium.github.io/florianna-design/sketch/ (the `sketch/` folder)
-- Render, the sketch version with pictures rebuilt in 3D: https://drhexium.github.io/florianna-design/render/ (the `render/` folder)
+- Render, with sketches and AI-edited images based on the original photos: https://drhexium.github.io/florianna-design/render/ (the `render/` folder)
 
 Plain HTML, CSS and JavaScript. There is nothing to build: open `index.html`, or upload the folder to any web host.
 

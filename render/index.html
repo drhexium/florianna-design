@@ -68,17 +68,17 @@
       <button type="button" data-v="100" data-t="h3t">You enjoy</button>
       <input type="range" id="slide" min="0" max="100" value="0" data-a="slider" aria-label="From first line to finished room">
     </div>
-    <div class="sheet" id="draw" data-name="naousa-sofa"><img src="assets/img/naousa-sofa.webp" loading="lazy" alt="White sofa under three round wall lamps"></div>
+    <div class="sheet" id="draw" data-name="naousa-sofa"><picture><source media="(max-width: 600px)" srcset="assets/img/naousa-sofa-s.webp"><img src="assets/img/naousa-sofa.webp" loading="lazy" alt="White sofa under three round wall lamps"></picture></div>
   </section>
 
   <section class="night" id="night">
-    <div class="sheet" id="lamp" data-name="evening-restaurant"><img src="assets/img/evening-restaurant.webp" loading="lazy" alt="Restaurant with a slatted timber ceiling and small amber lamps"></div>
+    <div class="sheet" id="lamp" data-name="evening-restaurant"><picture><source media="(max-width: 600px)" srcset="assets/img/evening-restaurant-s.webp"><img src="assets/img/evening-restaurant.webp" loading="lazy" alt="Restaurant with a slatted timber ceiling and small amber lamps"></picture></div>
     <h2 data-t="lightT">Drawn with light</h2>
     <button class="cord" id="cord" type="button" aria-pressed="false" aria-label="Turn the lights on"><i></i></button>
   </section>
 
   <section class="every" id="every">
-    <div class="sheet" id="mirror" data-name="galinos-mirror"><img src="assets/img/galinos-mirror.webp" loading="lazy" alt="Round woven mirror above a small desk in a white hotel room"></div>
+    <div class="sheet" id="mirror" data-name="galinos-mirror"><picture><source media="(max-width: 600px)" srcset="assets/img/galinos-mirror-s.webp"><img src="assets/img/galinos-mirror.webp" loading="lazy" alt="Round woven mirror above a small desk in a white hotel room"></picture></div>
     <div class="txt">
       <h2 data-t="quote">“Because we all have the right to live!”</h2>
       <p data-t="quoteBy">Accessible rooms, Galinos Hotel, Paros</p>
@@ -87,7 +87,7 @@
   </section>
 
   <section class="contact" id="contact">
-    <div class="sheet" id="yours" data-name="loft"><img src="assets/img/loft.webp" loading="lazy" alt=""></div>
+    <div class="sheet" id="yours" data-name="loft"><picture><source media="(max-width: 600px)" srcset="assets/img/loft-s.webp"><img src="assets/img/loft.webp" loading="lazy" alt=""></picture></div>
     <div class="ask">
       <h2 data-t="conT">Let’s design yours</h2>
       <form id="form"><p class="letter" id="letter"></p><button class="btn" data-t="send">Copy and open Instagram</button><p id="done" role="status" data-t="con">Fill in the blanks, then paste the message in our Instagram chat.</p></form>
@@ -107,7 +107,7 @@
     <button type="button" id="shut" data-t="close">Close</button>
     <h2 id="lookT"></h2><p id="lookP"></p><p id="lookD"></p>
     <div class="thumbs" id="thumbs"></div>
-    <div class="ctrl"><button type="button" id="pp" data-a="prev" aria-label="Previous photo">&#8592;</button><button type="button" id="pn" data-a="next" aria-label="Next photo">&#8594;</button><button type="button" id="line" aria-pressed="false" data-t="showLine">Drawing</button></div>
+    <div class="ctrl" id="ctrl"><button type="button" id="pp" data-a="prev" aria-label="Previous photo">&#8592;</button><button type="button" id="pn" data-a="next" aria-label="Next photo">&#8594;</button></div>
     <button type="button" id="after"><span data-t="nextP">Next project</span> <strong></strong></button>
   </div>
 </dialog>

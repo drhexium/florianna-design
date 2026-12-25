@@ -3,13 +3,15 @@ const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls)
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
 let lang = store.get('lang') || ((navigator.language || '').startsWith('el') ? 'el' : 'en');
 const T = k => TEXT[lang][k];
+/* name.webp is for large pictures, name-s.webp for thumbnails, small cards and phones. The opening always uses the large one: it fills the screen and zooms in */
+const phone = matchMedia('(max-width: 600px)'), file = (name, large) => `assets/img/${name}${large ? '' : '-s'}.webp`;
 
 /* ---------- opening: the logo is a doorway. Its door opens into a drawing that fills with colour by itself, then the camera walks on from room to room ---------- */
 const walk = $('#walk'), view = $('.view'), scene = $('#scene'), sx = scene.getContext('2d'), intro = $('#intro'), tags = $$('.tag');
 /* door: the opening in each photo as fractions (left, top, right, bottom). at: the point kept in the middle of the screen */
 const ROOMS = [
-  { name: 'naousa-entrance', door: [.4574, .1927, .5839, .676], at: [.5206, .45], focus: [.27, .42] },
-  { name: 'naousa-living', door: [.4282, .2369, .595, .7614], at: [.5116, .5], focus: [.51, .5] },
+  { name: 'naousa-entrance', door: [.4897, .1983, .651, .7672], at: [.571, .48], focus: [.25, .48] },
+  { name: 'naousa-living', door: [.4025, .2303, .621, .7945], at: [.5116, .5], focus: [.51, .5] },
   { name: 'mykonos-terrace', at: [.52, .5], focus: [.6, .4] },
 ];
 const hole = $('#hole'), logo = $('#logo'), leaf = $('#leaf');
@@ -79,19 +81,32 @@ walk.addEventListener('pointermove', e => {
   ajarTo = lerp(62, 40, clamp(Math.hypot(e.clientX - G.x - G.w / 2, e.clientY - G.y - G.h / 2) / (G.W * .42))); wake();
 });
 leaf.onclick = $('#open').onclick = () => still ? $('#work').scrollIntoView() : scrollTo({ top: walk.offsetTop + (walk.offsetHeight - innerHeight) * (DOOR + .03), behavior: 'smooth' });
-/* each photo fills on its own clock, once the walk gets near it. The first starts at the first bit of scroll, or after a moment without any */
-let waited = false;
-const FILL = [.004, .16, .59];
-function fill() { ROOMS.forEach((r, i) => { const at = i ? inside(cur) : cur, on = still || at > FILL[i] || (!i && waited) ? 1 : at < FILL[i] - .12 || !i ? 0 : r.goal ?? 0; if (!r.wash || r.goal === on || (!i && !on)) return; r.goal = on; if (!i) view.classList.add('full'); tween(r, 'c', on, on ? 1300 : 500, render, soft); }); }
+/* each photo fills on its own clock while its room is in view, and goes back to lines once out of view, so every visit starts with the drawing.
+   SEE: the part of the walk where a room can be seen. START, END: the part where it may fill, walking on or walking back */
+let waited = false, away = false, inView = true, hold = 0;
+const SEE = [[-1, .46], [.1, .88], [.53, 9]], START = [-1, .16, .59], END = [.37, .79, 9];
+const settle = ms => { clearTimeout(hold); hold = setTimeout(() => { waited = true; fill(); }, ms); };
+function fill() {
+  const at = inside(cur), first = ROOMS[0];
+  if (!still && cur > DOOR && !away) { away = true; waited = false; clearTimeout(hold); view.classList.remove('full'); }        /* the logo is out of view: back to its outline */
+  if (away && cur < .002 && first.wash) { away = false; first.goal = 0; tween(first, 'c', 0, 400, render, soft); settle(1500); }   /* home again: the door opens into a drawing */
+  ROOMS.forEach((r, i) => {
+    if (!r.wash) return;
+    if (!still && !(inView && at > SEE[i][0] && at < SEE[i][1])) { if (r.goal) { r.goal = 0; running.get(r.id + 'c')?.(); r.c = 0; } return; }
+    if (r.goal || !(still || (i || away ? at > START[i] && at < END[i] : cur > .004 || waited))) return;
+    r.goal = 1; if (!i && !away) view.classList.add('full'); tween(r, 'c', 1, 1300, render, soft);
+  });
+}
+onView(view, () => { inView = true; fill(); wake(); }, () => { inView = false; fill(); }, .35);
 Promise.all(ROOMS.map((r, i) => {
   r.id = 'r' + i; r.c = 0; const im = r.im = i ? new Image() : $('.base');
-  return Promise.all([strokes(r.name).catch(() => null), photo(im, i ? `assets/img/${r.name}.webp` : '').then(() => wide(im) && createImageBitmap(im).then(b => { r.im = b; }, () => {}))]).then(([L]) => {
+  return Promise.all([strokes(r.name).catch(() => null), photo(im, i ? file(r.name, true) : '').then(() => wide(im) && createImageBitmap(im).then(b => { r.im = b; }, () => {}))]).then(([L]) => {
     r.L = L; r.wash = new Wash(RATIO[r.name], r.focus); measure();
     if (i) return wake();
     if (!L || still) { shown.d = r.c = 1; view.classList.add('full'); return render(); }
     view.classList.add('ready');
     if (cur > .02) shown.d = 1;
-    tween(shown, 'd', 1, 1700, render, t => t).then(() => setTimeout(() => { waited = true; fill(); }, 1100));
+    tween(shown, 'd', 1, 1700, render, t => t).then(() => away || settle(1100));
   });
 }));
 let lastY = scrollY;
@@ -109,10 +124,10 @@ const grid = $('#grid'), chips = $('#chips'), SPAN = [5, 3, 4, 4, 5, 3, 3, 4, 5,
 const cards = PROJECTS.map((p, i) => {
   const b = el('button', 'card'); b.type = 'button';
   const box = el('span', 'sheet'), im = new Image(); im.loading = 'lazy'; im.alt = ''; im.draggable = false;
-  const r = RATIO[p.photos[0]]; box.style.aspectRatio = r; im.src = `assets/img/${p.photos[0]}${innerWidth > 820 && SPAN[i] > 3 ? '' : '-s'}.webp`;
+  const r = RATIO[p.photos[0]]; box.style.aspectRatio = r; im.src = file(p.photos[0], innerWidth > 820 && SPAN[i] > 3);
   box.append(im); const l = el('span', 'dim'); l.append(el('strong'), el('span')); b.append(box, l); grid.append(b);
   const sheet = new Sheet(box);
-  onSight(b, () => { sheet.load(p.photos[0]).then(() => setTimeout(() => sheet.play(), still ? 0 : i % 3 * 120)); }, .15);
+  onView(b, () => { if (!sheet.name) sheet.load(p.photos[0]); sheet.play(700, 850, 60, i % 3 * 120); }, () => sheet.reset(), .15);
   b.onclick = () => openProject(p.id); return { p, b };
 });
 let filter = 'all';
@@ -127,23 +142,21 @@ function layout() {
 }
 
 /* ---------- project viewer ---------- */
-const look = $('#look'), big = new Sheet($('#big'), { fit: 'contain' }); let P = null, n = 0, asLine = false;
-const lineBtn = () => { $('#line').textContent = T(asLine ? 'showPhoto' : 'showLine'); $('#line').setAttribute('aria-pressed', asLine); };
+const look = $('#look'), big = new Sheet($('#big'), { fit: 'contain' }); let P = null, n = 0;
 function show(i) {
   n = (i + P.photos.length) % P.photos.length; const [t, place, text] = P[lang], many = P.photos.length > 1, name = P.photos[n];
   $('#lookT').textContent = t; $('#lookP').textContent = place; $('#lookD').textContent = text; $('#lookI').alt = `${t}, ${T('photo')} ${n + 1}`;
-  $('#pp').hidden = $('#pn').hidden = !many; asLine = false; lineBtn();
+  $('#ctrl').hidden = !many;
   $('#after strong').textContent = PROJECTS[(PROJECTS.indexOf(P) + 1) % PROJECTS.length][lang][0];
   $('#thumbs').replaceChildren(...(many ? P.photos.map((f, j) => {
-    const b = el('button'), im = new Image(); b.type = 'button'; im.src = `assets/img/${f}-s.webp`; im.alt = `${T('photo')} ${j + 1}`;
+    const b = el('button'), im = new Image(); b.type = 'button'; im.src = file(f); im.alt = `${T('photo')} ${j + 1}`;
     b.setAttribute('aria-current', j === n); b.append(im); b.onclick = () => show(j); return b;
   }) : []));
-  if (big.name !== name) { running.get(big.id + 'd')?.(); running.get(big.id + 'c')?.(); big.d = big.c = still ? 1 : 0; big.wash = null; big.cv.width = 0; big.load(name, `assets/img/${name}.webp`).then(ok => ok && big.play(700, 900, 60)); }
+  if (big.name !== name) { running.get(big.id + 'd')?.(); running.get(big.id + 'c')?.(); big.d = big.c = still ? 1 : 0; big.wash = null; big.cv.width = 0; big.load(name, file(name, !phone.matches)).then(ok => ok && big.play(700, 900, 60)); }
 }
 function openProject(id) { P = PROJECTS.find(p => p.id === id); if (!look.open) look.showModal(); document.documentElement.style.overflow = 'hidden'; $('.info').scrollTop = 0; show(0); }
 look.addEventListener('close', () => { document.documentElement.style.overflow = ''; big.name = null; });
 $('#shut').onclick = () => look.close(); $('#pp').onclick = () => show(n - 1); $('#pn').onclick = () => show(n + 1);
-$('#line').onclick = () => { asLine = !asLine; lineBtn(); running.get(big.id + 'd')?.(); big.d = 1; big.to('c', asLine ? 0 : 1, 1100, soft); };
 $('#after').onclick = () => { openProject(PROJECTS[(PROJECTS.indexOf(P) + 1) % PROJECTS.length].id); $('#lookT').focus?.(); };
 look.addEventListener('keydown', e => { if (P.photos.length > 1 && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) show(n + (e.key === 'ArrowRight' ? 1 : -1)); });
 $('#seeGalinos').onclick = () => openProject('galinos');
@@ -159,15 +172,17 @@ const setStage = v => { running.get('progv')?.(); prog.v = v; stage(); };
 slide.oninput = () => setStage(+slide.value);
 $$('.steps button').forEach(b => { b.onclick = () => goStage(+b.dataset.v); });
 const box = $('#draw');
-sofa.ready.then(stage); onSight(box, () => sofa.ready.then(() => still ? setStage(100) : prog.v === 0 && goStage(50, 1100).then(ok => ok && goStage(100, 1500))), .3);
+sofa.ready.then(stage); onView(box, () => sofa.ready.then(() => still ? setStage(100) : prog.v === 0 && goStage(50, 1100).then(ok => ok && goStage(100, 1500))), () => setStage(0), .3, $('#how'));
 
 /* ---------- light: the lines appear, the lights come on, the cord switches them ---------- */
 const night = $('#night'), cord = $('#cord');
-const glow = new Sheet($('#lamp'), { pos: [.5, .3], focus: [.58, .3], paper: '#10151a', ink: '#e9dcc6', guide: '#2c4a5c' });
-let lit = false, asked = false;
+const glow = new Sheet($('#lamp'), { pos: [1, .3], focus: [.58, .3], paper: '#10151a', ink: '#e9dcc6', guide: '#2c4a5c' });
+let lit = false, asked = false, visit = 0;
 const lights = on => { lit = on; night.classList.toggle('on', on); cord.setAttribute('aria-pressed', on); cord.setAttribute('aria-label', T(on ? 'cordOff' : 'cordOn')); };
 const light = on => { lights(on); glow.to('c', on ? 1 : 0, 1300, soft); };
-onSight(night, () => glow.ready.then(() => glow.to('d', 1, 1200, t => t)).then(ok => ok && !asked && setTimeout(() => asked || light(true), still ? 0 : 250)), .3);
+onView(night, () => {
+  const v = ++visit; glow.ready.then(() => v === visit && !asked && glow.to('d', 1, 1200, t => t)).then(ok => ok && setTimeout(() => v !== visit || asked || light(true), still ? 0 : 250));
+}, () => { visit++; asked = false; glow.reset(); lights(false); }, .3);
 let pull = null;
 cord.onpointerdown = e => { pull = e.clientY; cord.setPointerCapture(e.pointerId); cord.style.transition = 'none'; };
 cord.onpointermove = e => { if (pull !== null) cord.style.transform = `translateY(${clamp((e.clientY - pull) * .7, 0, 110)}px)`; };
@@ -175,11 +190,11 @@ cord.onpointerup = cord.onpointercancel = () => { pull = null; cord.style.transi
 cord.onclick = () => { asked = true; running.get(glow.id + 'd')?.(); glow.d = 1; light(!lit); };
 
 /* ---------- everyone ---------- */
-const mirror = new Sheet($('#mirror'), { focus: [.38, .44] }); onSight($('#mirror'), () => mirror.play(), .25);
+const mirror = new Sheet($('#mirror'), { focus: [.38, .44] }); onView($('#mirror'), () => mirror.play(), () => mirror.reset(), .25);
 
 /* ---------- contact: a blueprint that turns into the room ---------- */
 const yours = new Sheet($('#yours'), { paper: '#1c4260', ink: '#d5e6f0', guide: '#4d7f9e', focus: [.3, .45], pos: [.35, .5] });
-onSight($('#contact'), () => yours.play(1300, 1500, 300), .25);
+onView($('#yours'), () => yours.play(1300, 1500, 300), () => yours.reset(), .25);
 const answers = { type: 0, place: '', size: '90', job: 0, when: 0 };
 const LABEL = { type: 'lType', place: 'lPlace', size: 'lSize', job: 'lJob', when: 'lWhen' };
 const answer = (k, v) => { answers[k] = v; };
@@ -210,7 +225,7 @@ function words() {
   $$('[data-a]').forEach(x => x.setAttribute('aria-label', T(x.dataset.a)));
   const other = lang === 'en' ? 'el' : 'en', b = $('#lang'); b.textContent = other === 'el' ? 'ΕΛ' : 'EN'; b.lang = other; b.setAttribute('aria-label', other === 'el' ? 'Ελληνικά' : 'English');
   cards.forEach(({ p, b }) => { const [t, place] = p[lang]; b.querySelector('strong').textContent = t; b.querySelector('.dim span').textContent = place; });
-  layout(); letter(); lights(lit); lineBtn();
+  layout(); letter(); lights(lit);
 }
 $('#lang').onclick = () => { lang = lang === 'en' ? 'el' : 'en'; store.set('lang', lang); words(); };
 words();

@@ -150,13 +150,22 @@ class Sheet {
     paint(this.cx, this, ...this.R, { W: this.W, H: this.H, d: this.d, c: this.c, px: this.k * clamp(this.R[2] / this.k / 850, .62, 1.25), paper: this.paper, ink: this.ink, guide: this.guide });
   }
   to(key, v, ms, fn) { return tween(this, key, v, ms, () => this.draw(), fn); }
-  async play(a = 700, b = 850, wait = 60) {
-    await this.ready; if (!await this.to('d', 1, a, t => t)) return;
-    if (!still) await new Promise(r => setTimeout(r, wait));
-    return this.to('c', 1, b, soft);
+  async play(a = 700, b = 850, wait = 60, delay = 0) {
+    const run = this.run = (this.run || 0) + 1, rest = t => t && !still ? new Promise(r => setTimeout(r, t)) : 0;
+    await this.ready; await rest(delay);
+    if (run !== this.run || !await this.to('d', 1, a, t => t)) return;
+    await rest(wait); if (run === this.run) return this.to('c', 1, b, soft);
+  }
+  /* back to an empty page, out of sight, so the next visit draws it again */
+  reset() {
+    this.run = (this.run || 0) + 1; running.get(this.id + 'd')?.(); running.get(this.id + 'c')?.();
+    if (still || !this.L) return; this.d = this.c = 0; this.box.classList.remove('done'); this.cv.width = this.cv.height = 0;
   }
 }
-/* run once, when enough of an element is on screen */
-function onSight(node, fn, threshold = .3) {
-  new IntersectionObserver((es, io) => es.forEach(e => { if (e.isIntersecting) { io.disconnect(); fn(); } }), { threshold }).observe(node);
+/* enter: each time enough of the node comes on screen. leave: once the area around it is completely off screen */
+function onView(node, enter, leave, threshold = .3, area = node) {
+  let on = false;
+  const see = new IntersectionObserver(es => { if (on || !es.at(-1).isIntersecting) return; on = true; enter(); if (still) see.disconnect(); }, { threshold });
+  if (!still) new IntersectionObserver(es => { if (on && !es.at(-1).isIntersecting) { on = false; leave(); } }).observe(area);
+  see.observe(node);
 }
