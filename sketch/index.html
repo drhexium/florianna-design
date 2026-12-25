@@ -37,12 +37,18 @@
 <main id="top">
   <section class="walk" id="walk">
     <div class="view">
-      <img class="base" src="assets/img/naousa-entrance.webp" alt="Stone entrance with an open doorway leading into a white living room">
-      <canvas id="scene" aria-hidden="true"></canvas>
+      <div class="hole" id="hole">
+        <img class="base" src="assets/img/naousa-entrance.webp" alt="Stone entrance with an open doorway leading into a white living room">
+        <canvas id="scene" aria-hidden="true"></canvas>
+      </div>
+      <div class="logo" id="logo">
+        <div class="frame"><button class="leaf" id="leaf" type="button" tabindex="-1" data-a="open" aria-label="Open the door"><i></i></button></div>
+        <svg viewBox="70 55 410 410" aria-hidden="true"><path pathLength="1" d="M83 140C83 95 110 66 146 66C178 66 196 92 196 129C192 128 190 124 188 116C182 98 168 90 148 90C122 90 107 108 107 140V380C107 420 115 440 140 442H205C228 442 239 425 239 400V143a12 12 0 0 1 24 0V400C263 430 275 442 296 442C330 443 352 436 384 435A57 57 0 0 0 384 321C350 321 328 345 328 378C328 400 333 415 339 428L333 431C315 415 304 396 304 372C304 328 340 298 384 298A80 80 0 0 1 384 456C350 456 330 449 294 448C270 448 256 438 251 420C245 438 232 448 208 448H138C104 448 83 425 83 385Z"/></svg>
+      </div>
       <div class="intro" id="intro">
         <h1 data-h="h1">Every room<br>starts as a line</h1>
         <p><strong data-t="name">Florianna Nikolopoulou</strong><br><span data-t="lead">Interior design and renovation, Greece</span></p>
-        <div class="acts"><a class="btn" href="#work" data-t="see">See projects</a><a class="link" href="#contact" data-t="start">Start a project</a></div>
+        <div class="acts"><button class="btn" id="open" type="button" data-t="open">Open the door</button><a class="link" href="#work" data-t="see">See projects</a></div>
       </div>
       <p class="tag" data-t="r1">Naousa, Paros</p>
       <p class="tag" data-t="r3">Mykonos</p>
@@ -83,7 +89,7 @@
   <section class="contact" id="contact">
     <div class="sheet" id="yours" data-name="loft"><img src="assets/img/loft.webp" loading="lazy" alt=""></div>
     <div class="ask">
-      <h2 data-t="conT">Let’s draw yours</h2>
+      <h2 data-t="conT">Let’s design yours</h2>
       <form id="form"><p class="letter" id="letter"></p><button class="btn" data-t="send">Copy and open Instagram</button><p id="done" role="status" data-t="con">Fill in the blanks, then paste the message in our Instagram chat.</p></form>
     </div>
   </section>

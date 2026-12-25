@@ -4,7 +4,7 @@ const store = { get(k) { try { return localStorage.getItem(k); } catch { return 
 let lang = store.get('lang') || ((navigator.language || '').startsWith('el') ? 'el' : 'en');
 const T = k => TEXT[lang][k];
 
-/* ---------- opening: a drawing fills with colour by itself, then the camera walks through its doorway into the next one ---------- */
+/* ---------- opening: the logo is a doorway. Its door opens into a drawing that fills with colour by itself, then the camera walks on from room to room ---------- */
 const walk = $('#walk'), view = $('.view'), scene = $('#scene'), sx = scene.getContext('2d'), intro = $('#intro'), tags = $$('.tag');
 /* door: the opening in each photo as fractions (left, top, right, bottom). at: the point kept in the middle of the screen */
 const ROOMS = [
@@ -12,6 +12,9 @@ const ROOMS = [
   { name: 'naousa-living', door: [.392, .233, .668, .79], at: [.53, .52], focus: [.53, .5] },
   { name: 'mykonos-terrace', at: [.5, .55], focus: [.62, .45] },
 ];
+const hole = $('#hole'), logo = $('#logo'), leaf = $('#leaf');
+const DOOR = .2, inside = v => span(v, DOOR, 1);                   /* share of the scroll spent on the door; what is left walks through the rooms */
+let G = null, ajar = 40, ajarTo = 40, thin = 1;
 const shown = { id: 'open', d: 0 };
 let W = 0, H = 0, K = 1, cur = 0, live = false;
 
@@ -22,17 +25,32 @@ function measure() {
     r.x = clamp(W / 2 - r.at[0] * w, W - w, 0); r.y = clamp(H * .48 - r.at[1] * h, H - h, 0); r.w = w; r.h = h;
     if (r.door) { const [a, b, c, d] = r.door; r.D = { x: r.x + a * w, y: r.y + b * h, w: (c - a) * w, h: (d - b) * h }; }
   });
+  /* the opening inside the letter F */
+  const w = logo.offsetWidth, x = logo.offsetLeft + w * .061, y = logo.offsetTop + w * .056;
+  G = { W: view.clientWidth, H: view.clientHeight, x, y, w: w * .3805, h: w * .898 };
+  logo.style.transformOrigin = `${w * .251}px ${w * .505}px`;
 }
-const px = () => K * clamp(W / K / 1000, .8, 1.35);
+function door(p) {
+  if (!G) return; const { W, H } = G, grow = ease(span(p, .055, DOOR)), angle = lerp(ajar, 89, ease(span(p, .005, .11)));
+  leaf.style.transform = `rotateY(${-angle}deg)`; leaf.style.visibility = angle > 88.5 ? 'hidden' : 'visible';
+  logo.style.opacity = 1 - span(p, .1, .17); logo.style.visibility = p > .17 ? 'hidden' : '';
+  const x = lerp(G.x, 0, grow), y = lerp(G.y, 0, grow), w = lerp(G.w, W, grow), h = lerp(G.h, H, grow), r = lerp(G.w / 2, 0, grow), b = lerp(G.w * .3, 0, grow);
+  logo.style.transform = `translate(${x + w / 2 - G.x - G.w / 2}px,${y + h / 2 - G.y - G.h / 2}px) scale(${w / G.w})`;   /* the letter stays wrapped around the opening */
+  const k = lerp(Math.max(G.w / W, G.h / H) * 1.04, 1, grow); thin = Math.min(2.4, 1 / k);           /* lines keep their weight while the room is seen small */
+  hole.style.clipPath = grow < 1 ? `inset(${y}px ${W - x - w}px ${H - y - h}px ${x}px round ${r}px ${r}px ${b}px ${b}px)` : '';
+  scene.style.transform = grow < 1 ? `translate(${x + w / 2 - W * k / 2}px,${y + h / 2 - H * k / 2}px) scale(${k})` : '';
+  const out = span(p, .02, .09); intro.style.opacity = 1 - out; intro.style.visibility = out === 1 ? 'hidden' : '';
+}
+const px = () => K * clamp(W / K / 1000, .8, 1.35) * thin;
 function room(i, s, tx, ty, d, c) {
   const r = ROOMS[i]; if (!r.wash) return;
   if (!wide(r.im)) c = 0; else if (!r.L) c = 1;                                             /* one of the two is missing: show the other */
   paint(sx, r, r.x * s + tx, r.y * s + ty, r.w * s, r.h * s, { W, H, d, c, px: px() * Math.min(1.6, s ** .35), paper: PAPER, guide: GUIDE });
 }
 function render() {
-  if (!W || !ROOMS[0].wash) return;
-  const p = still ? 0 : cur, legs = [span(p, .16, .46), span(p, .58, .88)], colour = ROOMS.map(r => r.c);
-  const lines = [Math.max(shown.d, span(p, 0, .02)), span(p, .04, .2), span(p, .47, .63)];
+  door(still ? 0 : cur); if (!W || !ROOMS[0].wash) return;
+  const p = still ? 0 : inside(cur), legs = [span(p, .16, .46), span(p, .58, .88)], colour = ROOMS.map(r => r.c);
+  const lines = [Math.max(shown.d, span(cur, 0, .03)), span(p, 0, .15), span(p, .44, .58)];
   const first = legs[0] < 1 ? 0 : legs[1] < 1 ? 1 : 2, r = ROOMS[first], D = r.D;
   if (first < 2 && D) {
     const t = ease(legs[first]), Z = Math.max(W / D.w, H / D.h) * 1.02, s = Z ** t, cx = D.x + D.w / 2, cy = D.y + D.h / 2, nx = lerp(cx, W / 2, t), ny = lerp(cy, H / 2, t);
@@ -45,26 +63,32 @@ function render() {
       room(first + 1, q, nx - W / 2 * q, ny - H / 2 * q, lines[first + 1], colour[first + 1]); sx.restore();
     }
   } else room(2, 1, 0, 0, 1, colour[2]);
-  const out = span(p, .03, .1); intro.style.opacity = 1 - out; intro.style.visibility = out === 1 ? 'hidden' : '';
   [[.44, .47, .53, .57], [.9, .94, 2, 3]].forEach(([a, b, e, f], i) => { const o = span(p, a, b) * (1 - span(p, e, f)); tags[i].style.opacity = o; tags[i].style.visibility = o ? 'visible' : 'hidden'; });
 }
 const target = () => clamp(-walk.getBoundingClientRect().top / Math.max(1, walk.offsetHeight - innerHeight));
 function tick() {
   const to = still ? 0 : target();
   cur = Math.abs(to - cur) < .0004 ? to : lerp(cur, to, .16);
-  fill(); render(); live = cur !== to; if (live) requestAnimationFrame(tick);
+  ajar = Math.abs(ajarTo - ajar) < .05 ? ajarTo : lerp(ajar, ajarTo, .09);
+  fill(); render(); live = cur !== to || ajar !== ajarTo; if (live) requestAnimationFrame(tick);
 }
 const wake = () => { if (!live) { live = true; requestAnimationFrame(tick); } };
+/* the door opens a little wider as the pointer comes near */
+walk.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || !G || still || cur > .05) return;
+  ajarTo = lerp(62, 40, clamp(Math.hypot(e.clientX - G.x - G.w / 2, e.clientY - G.y - G.h / 2) / (G.W * .42))); wake();
+});
+leaf.onclick = $('#open').onclick = () => still ? $('#work').scrollIntoView() : scrollTo({ top: walk.offsetTop + (walk.offsetHeight - innerHeight) * (DOOR + .03), behavior: 'smooth' });
 /* each photo fills on its own clock, once the walk gets near it. The first starts at the first bit of scroll, or after a moment without any */
 let waited = false;
-const FILL = [.004, .24, .67];
-function fill() { ROOMS.forEach((r, i) => { const on = still || cur > FILL[i] || (!i && waited) ? 1 : cur < FILL[i] - .12 || !i ? 0 : r.goal ?? 0; if (!r.wash || r.goal === on || (!i && !on)) return; r.goal = on; tween(r, 'c', on, on ? 1300 : 500, render, soft); }); }
+const FILL = [.004, .16, .59];
+function fill() { ROOMS.forEach((r, i) => { const at = i ? inside(cur) : cur, on = still || at > FILL[i] || (!i && waited) ? 1 : at < FILL[i] - .12 || !i ? 0 : r.goal ?? 0; if (!r.wash || r.goal === on || (!i && !on)) return; r.goal = on; if (!i) view.classList.add('full'); tween(r, 'c', on, on ? 1300 : 500, render, soft); }); }
 Promise.all(ROOMS.map((r, i) => {
   r.id = 'r' + i; r.c = 0; const im = r.im = i ? new Image() : $('.base');
   return Promise.all([strokes(r.name).catch(() => null), photo(im, i ? `assets/img/${r.name}.webp` : '').then(() => wide(im) && createImageBitmap(im).then(b => { r.im = b; }, () => {}))]).then(([L]) => {
     r.L = L; r.wash = new Wash(RATIO[r.name], r.focus); measure();
     if (i) return wake();
-    if (!L || still) { shown.d = r.c = 1; return render(); }
+    if (!L || still) { shown.d = r.c = 1; view.classList.add('full'); return render(); }
     view.classList.add('ready');
     if (cur > .02) shown.d = 1;
     tween(shown, 'd', 1, 1700, render, t => t).then(() => setTimeout(() => { waited = true; fill(); }, 1100));
@@ -76,6 +100,7 @@ addEventListener('scroll', () => {
   h.classList.toggle('hid', y > lastY && y > 120); lastY = y;
 }, { passive: true });
 addEventListener('resize', () => { measure(); render(); wake(); });
+measure(); door(0);
 document.addEventListener('visibilitychange', () => { live = false; if (!document.hidden) wake(); });
 if (still) walk.classList.add('still');
 
