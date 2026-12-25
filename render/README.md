@@ -20,6 +20,6 @@ Fonts load from Google Fonts. Host the font files with the site if you want no t
 
 ## Photos and logo
 
-`naousa-entrance`, `naousa-living` and `mykonos-terrace` are 3D recreations made in Blender from the original photos, with a cleaner background. The rest are photos.
+All 25 pictures are 3D recreations made in Blender from the original photos: the same rooms and signature pieces, without the clutter. Views through windows and small objects are invented. The original photos are in the other two versions of the site.
 
 The photos, the logo and the project names belong to Florianna Nikolopoulou and their respective owners. They are not licensed for reuse.
